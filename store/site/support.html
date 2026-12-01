@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · Notify to Quest</title>
+<meta name="description" content="Setup help, troubleshooting and contact for the Notify to Quest phone and headset apps.">
+<style>
+  :root { --bg:#ffffff; --ink:#17191f; --muted:#5d6272; --line:#e2e5ec; --accent:#0f7b6c; --soft:#eef6f4; --card:#f6f7f9; --fill:#fff1b8; --fill-ink:#6b4e00; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#121418; --ink:#e9ebf0; --muted:#a3a8b5; --line:#2a2e37; --accent:#4fc2b0; --soft:#1a2624; --card:#1b1e24; --fill:#4a3d0a; --fill-ink:#ffe08a; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 16px 64px; }
+  nav { display:flex; gap:18px; font-size:14px; margin-bottom:28px; }
+  a { color:var(--accent); }
+  h1 { font-size:32px; line-height:1.2; margin:0 0 6px; }
+  h2 { font-size:20px; margin:36px 0 10px; padding-top:14px; border-top:1px solid var(--line); }
+  .lead { color:var(--muted); font-size:17px; margin:0 0 24px; }
+  .contact { background:var(--soft); border-radius:12px; padding:18px 20px; display:flex; flex-wrap:wrap; gap:10px 24px; align-items:center; }
+  .contact .big { font-size:18px; font-weight:650; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:9px 16px; border-radius:8px; font-weight:600; }
+  @media (prefers-color-scheme: dark) { .btn { color:#0d1513; } }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+  .card { background:var(--card); border-radius:10px; padding:14px 16px; }
+  .card b { display:block; margin-bottom:2px; }
+  ol, ul { padding-left:22px; }
+  li { margin-bottom:4px; }
+  details { border-bottom:1px solid var(--line); padding:10px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  details p, details ul, details ol { margin:8px 0 4px; }
+  code { font:13.5px ui-monospace,Menlo,Consolas,monospace; background:var(--card); padding:2px 5px; border-radius:4px; word-break:break-all; }
+  .fill { background:var(--fill); color:var(--fill-ink); padding:0 4px; border-radius:4px; font-weight:600; }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></nav>
+
+<h1>Notify to Quest support</h1>
+<p class="lead">See your phone's notifications in your Meta Quest headset, and reply to texts without taking it off.</p>
+
+<div class="contact">
+  <div><div class="big">Need help?</div>Email us and include the info listed below. We aim to reply within <span >2 business days</span>.</div>
+  <a class="btn" href="mailto:antonio@turnertechsolutions.com?subject=Notify%20to%20Quest%20support"><span >antonio@turnertechsolutions.com</span></a>
+</div>
+
+<h2>Get the apps</h2>
+<div class="grid">
+  <div class="card"><b>Phone app</b>Android 8.0 or later<br><a href="https://play.google.com/store/apps/details?id=com.questnotify.phone">Google Play</a></div>
+  <div class="card"><b>Headset app (free)</b>Meta Quest 2, 3, 3S and Pro<br><a href="[SIDEQUEST LISTING URL]"><span >[SIDEQUEST LISTING URL]</span></a></div>
+  <div class="card"><b>You also need</b>Phone and headset on the same Wi-Fi network</div>
+</div>
+
+<h2>Setup</h2>
+<ol>
+  <li>Install the headset app from SideQuest and open it. You'll find it in your app library under <b>Unknown Sources</b>. It shows a pairing code.</li>
+  <li>Install the phone app, open it and follow the steps: allow <b>notification access</b>, choose which apps to forward, and turn off battery optimization.</li>
+  <li>Enter the pairing code from the headset in the phone app.</li>
+  <li>For notifications to pop up over games, allow the headset app to display over other apps (see below).</li>
+</ol>
+
+<h2>Troubleshooting</h2>
+
+<details open>
+<summary>I can't find the headset app after installing it</summary>
+<p>Apps installed through SideQuest don't appear in the main list. Open your app library and switch the filter to <b>Unknown Sources</b>.</p>
+</details>
+
+<details>
+<summary>The phone and headset won't connect</summary>
+<ul>
+  <li>Make sure both are on the <b>same Wi-Fi network</b>, not a guest network. Some routers block devices from seeing each other ("client" or "AP isolation"); turn that off.</li>
+  <li>Phone on mobile data or a VPN? Turn the VPN off or allow local network traffic.</li>
+  <li>Re-pair: open the headset app, then enter the new code in the phone app.</li>
+</ul>
+</details>
+
+<details>
+<summary>Notifications don't pop up while I'm in a game</summary>
+<p>The headset needs permission to show the app over other apps. Quest has no settings screen for this, so grant it once from a computer
+with the headset connected by USB, using SideQuest's ADB command tool or ADB itself:</p>
+<p><code>adb shell appops set com.questnotify.quest SYSTEM_ALERT_WINDOW allow</code></p>
+<p>Notifications always appear in the headset app's feed, even without this.</p>
+</details>
+
+<details>
+<summary>Notifications stop after a while</summary>
+<p>Android may be pausing the phone app to save battery. In the phone app's setup, open the <b>Battery</b> step and set the app to
+<i>Unrestricted</i>. On Samsung phones, also remove it from <i>Sleeping apps</i> in Battery settings.</p>
+</details>
+
+<details>
+<summary>I can't reply to a text</summary>
+<ul>
+  <li>Replies need headset app <b>1.2 or later</b>. Update it on SideQuest.</li>
+  <li>Replies work with apps whose notifications have a reply button, such as Google Messages. If you can't reply from the notification on your phone, you can't reply from the headset either.</li>
+</ul>
+</details>
+
+<details>
+<summary>Suggested replies aren't showing, or seem basic</summary>
+<ul>
+  <li><b>Phone smart replies</b> are always available but simple.</li>
+  <li><b>On-device AI</b> (Gemini Nano) works on supported phones and only while the phone app is open on screen. Use the <i>VR session</i> screen and leave your phone on a charger.</li>
+  <li><b>Cloud AI</b> needs your own API key. In the phone app, open AI replies, enter the key and tap <i>Save &amp; test</i>.</li>
+</ul>
+</details>
+
+<details>
+<summary>Report an inappropriate AI suggestion</summary>
+<p>In the phone app, tap <b>Report an AI suggestion</b>, choose the suggestion and send. Or email us with the text of the suggestion.
+We review every report.</p>
+</details>
+
+<details>
+<summary>How do I delete my data?</summary>
+<p>We don't have any of your data. Everything stays on your phone and headset. Uninstall the apps or clear their storage to remove it. See the
+<a href="privacy.html">privacy policy</a> for details.</p>
+</details>
+
+<h2>When you email us, please include</h2>
+<ul>
+  <li>Your phone model and Android version</li>
+  <li>Your headset model</li>
+  <li>The phone app's version (shown in its About section) and, if you know it, the headset app's version</li>
+  <li>What you expected and what happened, plus a screenshot if you can</li>
+</ul>
+
+<footer>
+<span >Turner Tech Solutions LLC</span> · <a href="privacy.html">Privacy policy</a><br>
+Notify to Quest is not affiliated with or endorsed by Meta Platforms, Inc. Meta Quest is a trademark of Meta Platforms, Inc.
+Android and Google Play are trademarks of Google LLC.
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Notify to Quest</title>
+<meta name="description" content="Privacy policy for the Notify to Quest phone and headset apps.">
+<style>
+  :root { --bg:#ffffff; --ink:#17191f; --muted:#5d6272; --line:#e2e5ec; --accent:#0f7b6c; --soft:#eef6f4; --fill:#fff1b8; --fill-ink:#6b4e00; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#121418; --ink:#e9ebf0; --muted:#a3a8b5; --line:#2a2e37; --accent:#4fc2b0; --soft:#1a2624; --fill:#4a3d0a; --fill-ink:#ffe08a; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 16px 64px; }
+  nav { display:flex; gap:18px; font-size:14px; margin-bottom:28px; }
+  a { color:var(--accent); }
+  h1 { font-size:32px; line-height:1.2; margin:0 0 6px; }
+  h2 { font-size:20px; margin:36px 0 10px; padding-top:14px; border-top:1px solid var(--line); }
+  h3 { font-size:16px; margin:22px 0 6px; }
+  .meta { color:var(--muted); font-size:14px; margin-bottom:24px; }
+  .summary { background:var(--soft); border-radius:10px; padding:16px 20px; }
+  .summary ul { margin:6px 0 0; padding-left:20px; }
+  .table { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; }
+  th, td { text-align:left; vertical-align:top; padding:9px 10px; border-bottom:1px solid var(--line); }
+  th { border-bottom:2px solid var(--ink); }
+  .fill { background:var(--fill); color:var(--fill-ink); padding:0 4px; border-radius:4px; font-weight:600; }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></nav>
+
+<h1>Privacy Policy</h1>
+<div class="meta">Notify to Quest phone app and headset app · Effective <span >11/31/2026</span></div>
+
+<p>This policy explains how the <b>Notify to Quest</b> Android phone app and its companion headset app (together, "the apps")
+handle your information. The apps are published by <span >Turner Tech Solutions LLC</span>, a
+<span >Georgia</span> limited liability company ("we", "us"). If you have questions, email
+<a href="mailto:antonio@turnertechsolutions.com"><span >antonio@turnertechsolutions.com</span></a>.</p>
+
+<div class="summary">
+<b>The short version</b>
+<ul>
+  <li>The apps show your phone's notifications in your own Meta Quest headset and let you reply to text messages from it.</li>
+  <li>Notifications travel <b>directly from your phone to your headset over your own Wi-Fi network, encrypted</b>. We run no servers and
+    there are no accounts. <b>We never receive your notifications, messages or contacts.</b></li>
+  <li>Optional <b>cloud AI</b> reply suggestions send recent messages from a conversation to an AI provider <b>you</b> choose, using
+    <b>your own</b> API key. This is off unless you turn it on.</li>
+  <li>No ads, no analytics, no tracking, and we don't sell or share personal information.</li>
+</ul>
+</div>
+
+<h2>Information the apps access and why</h2>
+<div class="table">
+<table>
+<tr><th>Information</th><th>Why</th><th>Where it goes</th></tr>
+<tr><td>Notification content: app name and icon, title, text, message text and sender names</td>
+    <td>To show notifications in your headset</td>
+    <td>Only to the headset you paired, over your local network, encrypted with AES-256-GCM using a key derived from a pairing code known only to your two devices</td></tr>
+<tr><td>Replies you send from the headset</td>
+    <td>To send them through your messaging app</td>
+    <td>From the headset to your phone (encrypted, local network). Your messaging app then sends them as it normally would</td></tr>
+<tr><td>Recent messages in a text conversation (up to 15), <b>only if you turn on Cloud AI</b></td>
+    <td>To write suggested replies and polish drafts</td>
+    <td>To the AI provider you selected (for example Anthropic, or another OpenAI-compatible service), over HTTPS</td></tr>
+<tr><td>Your AI provider API key, if you enter one</td>
+    <td>To contact that provider on your behalf</td>
+    <td>Stored on your phone, encrypted with the Android Keystore. Sent only to that provider</td></tr>
+<tr><td>Settings, saved quick replies, and the names and icons of apps that have posted notifications</td>
+    <td>To run the apps and show the app list</td>
+    <td>Stored only on your phone or headset</td></tr>
+</table>
+</div>
+<p>The phone app can't read notifications until you grant <i>Notification access</i> in Android settings, after an in-app explanation.
+You can turn it off at any time in Android settings, and you choose which apps' notifications are forwarded.</p>
+
+<h2>Reply suggestions</h2>
+<h3>On-device</h3>
+<p>Suggestions made by your phone's built-in smart replies, or by Gemini Nano on supported phones (through Android AICore), are produced on
+your phone. The messages used for them don't leave your phone.</p>
+<h3>Cloud AI (optional)</h3>
+<p>If you turn on Cloud AI, you choose the provider and supply your own API key. Conversation excerpts are sent to that provider only:</p>
+<ul>
+  <li>when a new text message arrives while your headset is connected, or</li>
+  <li>when you ask for it from the headset (new suggestions, a different tone, or polishing a draft).</li>
+</ul>
+<p>We don't receive, store or see this information. The provider processes it under <b>its own privacy policy and terms</b>, which apply to
+the account you used to create your API key. For example, Anthropic's privacy policy is at
+<a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a>. You can turn Cloud AI off, or delete your key, at any
+time in the phone app.</p>
+<p>AI suggestions can be inaccurate or inappropriate. You review every suggestion before it's sent; nothing is sent without your action.</p>
+
+<h3>Voice input</h3>
+<p>If you dictate a reply in the headset, the apps use your headset's built-in speech recognition. That service is provided by your headset's
+operating system and handled under its provider's privacy policy, not by us.</p>
+
+<h2>Information we collect</h2>
+<p>None through the apps. We have no servers and receive no data from them. If you contact us by email, for support or to report an AI
+suggestion, we receive what you choose to send, such as your email address and message, and use it only to respond to you and improve the
+apps. We keep support emails only as long as needed for that purpose.</p>
+
+<h2>Sharing</h2>
+<p>We don't sell, rent or share personal information, and we don't use it for advertising. The only transfer of your information to a third
+party is the optional Cloud AI feature described above, which you turn on and direct to a provider you choose.</p>
+
+<h2>Retention and deletion</h2>
+<ul>
+  <li>Notifications on the headset are kept in memory (up to 200) and are cleared when the app restarts or you clear the feed.</li>
+  <li>Recent AI suggestions are kept in memory only, so you can report one, and are discarded when the app closes.</li>
+  <li>To delete everything the apps store, clear their storage in system settings or uninstall them. Because we hold no data about you,
+    there is nothing else for us to delete.</li>
+  <li>Information sent to a cloud AI provider is governed by that provider. Contact them to request deletion.</li>
+</ul>
+
+<h2>Security</h2>
+<p>Traffic between your phone and headset is encrypted with AES-256-GCM and authenticated with your pairing code. Cloud AI requests use
+HTTPS. Your API key is encrypted with a non-exportable Android Keystore key. No method of transmission or storage is perfectly secure, but
+because your information stays on your own devices and network, there is no central database to breach.</p>
+
+<h2>Your rights</h2>
+<p>Depending on where you live (for example California, other U.S. states, the EU or the UK), you may have rights to access, correct or
+delete personal information, or to object to its use. Because we don't collect personal information through the apps, these rights mostly
+apply to emails you've sent us. Email <a href="mailto:antonio@turnertechsolutions.com"><span >antonio@turnertechsolutions.com</span></a> and we'll respond
+within the time required by law.</p>
+
+<h2>Children</h2>
+<p>The apps aren't directed at children under 13 and we don't knowingly collect information from them. Meta Quest headsets are intended
+for ages set by Meta.</p>
+
+<h2>Changes</h2>
+<p>If we change this policy, we'll post the new version on this page and update the effective date. If a change significantly affects how
+your information is handled, we'll also note it in the apps' release notes.</p>
+
+<h2>Contact</h2>
+<p><span >Turner Tech Solutions LLC</span><br>
+<span >1725 Township Cir Alpharetta, GA, 30004</span><br>
+<a href="mailto:antonio@turnertechsolutions.com"><span >antonio@turnertechsolutions.com</span></a></p>
+
+<footer>Notify to Quest is not affiliated with or endorsed by Meta Platforms, Inc. Meta Quest is a trademark of Meta Platforms, Inc.
+Android and Google Play are trademarks of Google LLC.</footer>
+</main>
+</body>
+</html>

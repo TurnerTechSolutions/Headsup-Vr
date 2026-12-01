@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.questnotify.quest"
+    namespace = "com.turnertechsolutions.headsupvr.quest"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.questnotify.quest"
+        applicationId = "com.turnertechsolutions.headsupvr.quest"
         minSdk = 29
         targetSdk = 34
         versionCode = 3
