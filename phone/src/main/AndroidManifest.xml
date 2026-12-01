@@ -11,7 +11,7 @@
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
-        android:label="Notify to Quest"
+        android:label="HeadsUp Vr - Notification"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <activity
@@ -33,7 +33,7 @@
         <service
             android:name=".NotifListener"
             android:exported="true"
-            android:label="Notify to Quest"
+            android:label="HeadsUp Vr - Notification"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
