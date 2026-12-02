@@ -1,4 +1,4 @@
-package com.questnotify.quest
+package com.turnertechsolutions.headsupvr.quest
 
 import android.app.Notification
 import android.app.NotificationChannel

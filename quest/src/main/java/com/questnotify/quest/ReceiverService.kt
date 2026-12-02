@@ -1,4 +1,4 @@
-package com.questnotify.quest
+package com.turnertechsolutions.headsupvr.quest
 
 import android.app.Service
 import android.content.BroadcastReceiver
@@ -11,8 +11,8 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.IBinder
 import android.util.Log
-import com.questnotify.shared.Protocol
-import com.questnotify.shared.SecureChannel
+import com.turnertechsolutions.headsupvr.shared.Protocol
+import com.turnertechsolutions.headsupvr.shared.SecureChannel
 import org.json.JSONObject
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
@@ -226,7 +226,7 @@ class ReceiverService : Service() {
 
     companion object {
         private const val TAG = "ReceiverService"
-        const val ACTION_DROP_CLIENTS = "com.questnotify.quest.DROP_CLIENTS"
+        const val ACTION_DROP_CLIENTS = "com.turnertechsolutions.headsupvr.quest.DROP_CLIENTS"
 
         fun start(c: Context, action: String? = null) {
             c.startForegroundService(Intent(c, ReceiverService::class.java).setAction(action))

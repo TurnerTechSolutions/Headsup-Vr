@@ -1,4 +1,4 @@
-package com.questnotify.shared
+package com.turnertechsolutions.headsupvr.shared
 
 import java.security.SecureRandom
 

@@ -1,8 +1,8 @@
-package com.questnotify.phone
+package com.turnertechsolutions.headsupvr.phone
 
 import android.content.Context
 import android.util.Log
-import com.questnotify.shared.Protocol
+import com.turnertechsolutions.headsupvr.shared.Protocol
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.IOException

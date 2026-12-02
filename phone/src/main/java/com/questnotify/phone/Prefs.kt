@@ -1,4 +1,4 @@
-package com.questnotify.phone
+package com.turnertechsolutions.headsupvr.phone
 
 import android.content.Context
 import android.content.SharedPreferences

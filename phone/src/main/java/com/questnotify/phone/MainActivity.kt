@@ -25,8 +25,8 @@ import android.widget.ScrollView
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
-import com.questnotify.shared.Pairing
-import com.questnotify.shared.Protocol
+import com.turnertechsolutions.headsupvr.shared.Pairing
+import com.turnertechsolutions.headsupvr.shared.Protocol
 
 /** Setup screen: status, a three-step checklist, pairing, options and the per-app list. */
 @SuppressLint("UseSwitchCompatOrMaterialCode", "SetTextI18n")

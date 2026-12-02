@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.questnotify.shared"
+    namespace = "com.turnertechsolutions.headsupvr.shared"
     compileSdk = 34
     defaultConfig { minSdk = 26 }
     compileOptions {

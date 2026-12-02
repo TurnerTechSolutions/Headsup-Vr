@@ -199,7 +199,7 @@ Quest Notify gives you three alert methods. Turn on any combination on the **Pop
 screen for it (common), plug the headset into your computer and run:
 
 ```
-adb shell appops set com.questnotify.quest SYSTEM_ALERT_WINDOW allow
+adb shell appops set com.turnertechsolutions.headsupvr.quest SYSTEM_ALERT_WINDOW allow
 ```
 
 Then reopen the Pop-ups tab; it should say *Allowed to display over other apps*. Reinstalling the app from

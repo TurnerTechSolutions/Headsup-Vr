@@ -1,4 +1,4 @@
-package com.questnotify.phone
+package com.turnertechsolutions.headsupvr.phone
 
 import android.annotation.SuppressLint
 import android.app.Activity

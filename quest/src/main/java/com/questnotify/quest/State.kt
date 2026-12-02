@@ -1,12 +1,12 @@
-package com.questnotify.quest
+package com.turnertechsolutions.headsupvr.quest
 
 import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.Base64
-import com.questnotify.shared.Pairing
-import com.questnotify.shared.Protocol
+import com.turnertechsolutions.headsupvr.shared.Pairing
+import com.turnertechsolutions.headsupvr.shared.Protocol
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.Inet4Address

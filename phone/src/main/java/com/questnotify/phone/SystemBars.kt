@@ -1,4 +1,4 @@
-package com.questnotify.phone
+package com.turnertechsolutions.headsupvr.phone
 
 import android.app.Activity
 import android.os.Build

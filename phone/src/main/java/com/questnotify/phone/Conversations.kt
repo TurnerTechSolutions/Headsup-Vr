@@ -1,4 +1,4 @@
-package com.questnotify.phone
+package com.turnertechsolutions.headsupvr.phone
 
 import android.app.Notification
 import android.app.PendingIntent
@@ -13,7 +13,7 @@ import android.os.PowerManager
 import android.provider.Telephony
 import android.service.notification.StatusBarNotification
 import android.util.Log
-import com.questnotify.shared.Protocol
+import com.turnertechsolutions.headsupvr.shared.Protocol
 import org.json.JSONObject
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors

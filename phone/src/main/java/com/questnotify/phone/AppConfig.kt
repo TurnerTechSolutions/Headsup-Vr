@@ -1,4 +1,4 @@
-package com.questnotify.phone
+package com.turnertechsolutions.headsupvr.phone
 
 /**
  * Things to fill in before publishing. Google Play requires a privacy policy link inside the app,

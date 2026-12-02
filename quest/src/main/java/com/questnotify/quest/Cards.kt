@@ -1,4 +1,4 @@
-package com.questnotify.quest
+package com.turnertechsolutions.headsupvr.quest
 
 import android.content.Context
 import android.graphics.Typeface
@@ -114,7 +114,7 @@ object Cards {
     /** A sample notification for previews and the "Test pop-up" button. */
     fun sample(): FeedStore.Item = FeedStore.Item(
         key = "preview",
-        pkg = "com.questnotify.preview",
+        pkg = "com.turnertechsolutions.headsupvr.preview",
         app = "Messages",
         title = "Sam",
         text = "Are you still in VR? Dinner's ready in 10 minutes. Come down when you finish the level!",

@@ -1,4 +1,4 @@
-package com.questnotify.quest
+package com.turnertechsolutions.headsupvr.quest
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -33,8 +33,8 @@ import android.widget.SeekBar
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
-import com.questnotify.shared.Pairing
-import com.questnotify.shared.Protocol
+import com.turnertechsolutions.headsupvr.shared.Pairing
+import com.turnertechsolutions.headsupvr.shared.Protocol
 import org.json.JSONObject
 import java.util.Date
 

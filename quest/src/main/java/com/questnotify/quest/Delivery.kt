@@ -1,4 +1,4 @@
-package com.questnotify.quest
+package com.turnertechsolutions.headsupvr.quest
 
 import android.content.Context
 import android.media.AudioAttributes

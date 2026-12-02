@@ -1,11 +1,11 @@
-package com.questnotify.quest
+package com.turnertechsolutions.headsupvr.quest
 
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import com.questnotify.shared.Protocol
-import com.questnotify.shared.SecureChannel
+import com.turnertechsolutions.headsupvr.shared.Protocol
+import com.turnertechsolutions.headsupvr.shared.SecureChannel
 import org.json.JSONObject
 import java.io.DataOutputStream
 import java.util.concurrent.ConcurrentHashMap

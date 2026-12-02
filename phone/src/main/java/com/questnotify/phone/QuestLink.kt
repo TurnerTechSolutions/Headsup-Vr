@@ -1,12 +1,12 @@
-package com.questnotify.phone
+package com.turnertechsolutions.headsupvr.phone
 
 import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
 import android.util.Log
-import com.questnotify.shared.Protocol
-import com.questnotify.shared.SecureChannel
+import com.turnertechsolutions.headsupvr.shared.Protocol
+import com.turnertechsolutions.headsupvr.shared.SecureChannel
 import org.json.JSONObject
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream

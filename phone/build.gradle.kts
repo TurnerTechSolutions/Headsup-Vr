@@ -21,8 +21,8 @@ android {
         applicationId = "com.turnertechsolutions.headsupvr.phone"
         minSdk = 26
         targetSdk = 36 // Google Play requires Android 16 (API 36) for new apps and updates
-        versionCode = 4 // must go up by at least 1 for every upload to Play
-        versionName = "1.3"
+        versionCode = 5 // must go up by at least 1 for every upload to Play
+        versionName = "1.3.1"
     }
 
     signingConfigs {

@@ -1,4 +1,4 @@
-package com.questnotify.phone
+package com.turnertechsolutions.headsupvr.phone
 
 import android.app.Notification
 import android.os.Build
@@ -6,7 +6,7 @@ import android.os.PowerManager
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import android.util.Log
-import com.questnotify.shared.Protocol
+import com.turnertechsolutions.headsupvr.shared.Protocol
 
 /**
  * Android calls this service for every notification once you grant "Notification access".
