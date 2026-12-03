@@ -53,6 +53,7 @@ class MainActivity : Activity() {
     private lateinit var codeInput: EditText
     private lateinit var hostInput: EditText
     private lateinit var advancedBox: LinearLayout
+    private lateinit var connectionBox: LinearLayout
     private lateinit var appsHeader: TextView
     private lateinit var appsBox: LinearLayout
     private lateinit var aiUsing: TextView
@@ -140,6 +141,14 @@ class MainActivity : Activity() {
                 LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = px(10) })
         }, cardParams())
 
+        // Wi-Fi / Bluetooth
+        root.addView(section("Connection").apply {
+            addView(body("Wi-Fi is fastest. Bluetooth works when the phone and headset aren't on the same Wi-Fi. " +
+                "Pair the phone with the headset once in Bluetooth settings to use it."))
+            connectionBox = LinearLayout(this@MainActivity).apply { orientation = LinearLayout.VERTICAL }
+            addView(connectionBox, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+        }, cardParams())
+
         // Options
         root.addView(section("Forwarding").apply {
             addView(toggle("Forward notifications", "Turn off to pause everything without unpairing.", Prefs.enabled(this@MainActivity)) {
@@ -162,7 +171,7 @@ class MainActivity : Activity() {
         }, cardParams())
 
         root.addView(section("About").apply {
-            addView(body("HeadsUp Vr ${versionName()}. Notifications go only to your paired headset, over your Wi-Fi, encrypted."))
+            addView(body("HeadsUp Vr ${versionName()}. Notifications go only to your paired headset, over your Wi-Fi or Bluetooth, encrypted."))
             addView(linkText("Privacy policy") { openUrl(AppConfig.PRIVACY_POLICY_URL) })
             addView(linkText("Contact support") { email("HeadsUp Vr support", "") })
         }, cardParams())
@@ -182,6 +191,7 @@ class MainActivity : Activity() {
         QuestLink.addListener(linkListener)
         renderStatus()
         renderChecklist()
+        renderConnection()
         renderApps()
         renderAi()
         refreshNano(force = false)
@@ -255,6 +265,87 @@ class MainActivity : Activity() {
             },
             action = null
         ))
+    }
+
+    private fun renderConnection() {
+        connectionBox.removeAllViews()
+        val mode = Prefs.transport(this)
+
+        val modes = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        for ((value, name) in listOf(
+            Prefs.TRANSPORT_AUTO to "Automatic",
+            Prefs.TRANSPORT_WIFI to "Wi-Fi only",
+            Prefs.TRANSPORT_BLUETOOTH to "Bluetooth only"
+        )) {
+            modes.addView(pill(name, value == mode) {
+                if (value != Prefs.transport(this)) {
+                    Prefs.setTransport(this, value)
+                    QuestLink.reconnect()
+                    renderConnection()
+                    if (value != Prefs.TRANSPORT_WIFI) askBluetoothPermission()
+                }
+            })
+        }
+        connectionBox.addView(android.widget.HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(modes)
+        }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = px(8) })
+
+        if (mode == Prefs.TRANSPORT_WIFI) return
+
+        val allowed = QuestLink.bluetoothAllowed(this)
+        val chosen = Prefs.btDevice(this)
+        val chosenName = QuestLink.pairedDevices(this).firstOrNull { it.first == chosen }?.second
+        connectionBox.addView(step(
+            done = allowed && QuestLink.bluetoothOn(this),
+            title = "Bluetooth",
+            detail = when {
+                !allowed -> "Needs the Nearby devices permission to reach your paired headset."
+                !QuestLink.bluetoothOn(this) -> "Bluetooth is off on this phone."
+                chosen != null -> "Headset: ${chosenName ?: "no longer paired"}"
+                else -> "Headset: found automatically from your paired devices"
+            },
+            action = if (!allowed) "Allow Bluetooth" to { askBluetoothPermission() }
+                else "Choose headset" to { chooseHeadset() },
+            extra = "Bluetooth settings" to {
+                try { startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) } catch (e: Exception) { toast("Couldn't open Bluetooth settings.") }
+            }
+        ))
+    }
+
+    private fun askBluetoothPermission() {
+        if (android.os.Build.VERSION.SDK_INT >= 31 && !QuestLink.bluetoothAllowed(this)) {
+            requestPermissions(arrayOf(android.Manifest.permission.BLUETOOTH_CONNECT), REQ_BLUETOOTH)
+        }
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != REQ_BLUETOOTH) return
+        renderConnection()
+        if (QuestLink.bluetoothAllowed(this)) QuestLink.reconnect()
+        else toast("Without this permission only Wi-Fi can be used.")
+    }
+
+    private fun chooseHeadset() {
+        val devices = QuestLink.pairedDevices(this)
+        if (devices.isEmpty()) {
+            toast("No paired devices. Pair this phone with your Quest in Bluetooth settings first.")
+            return
+        }
+        val names = (listOf("Automatic") + devices.map { it.second }).toTypedArray()
+        val current = Prefs.btDevice(this)
+        val checked = devices.indexOfFirst { it.first == current }.let { if (it < 0) 0 else it + 1 }
+        android.app.AlertDialog.Builder(this)
+            .setTitle("Which device is your Quest?")
+            .setSingleChoiceItems(names, checked) { dialog, which ->
+                Prefs.setBtDevice(this, if (which == 0) null else devices[which - 1].first)
+                dialog.dismiss()
+                QuestLink.reconnect()
+                renderConnection()
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
     }
 
     private fun renderApps() {
@@ -723,4 +814,8 @@ class MainActivity : Activity() {
     )
 
     private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
+
+    private companion object {
+        const val REQ_BLUETOOTH = 41
+    }
 }

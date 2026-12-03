@@ -50,6 +50,9 @@ object Status {
         private set
     @Volatile var note: String? = null
         private set
+    /** True while the Bluetooth (RFCOMM) receiver is accepting phones. */
+    @Volatile var bluetooth = false
+        private set
 
     private val phones = CopyOnWriteArrayList<String>()
     private val listeners = CopyOnWriteArrayList<() -> Unit>()
@@ -59,6 +62,12 @@ object Status {
     fun markListening(on: Boolean, error: String? = null) {
         listening = on
         if (error != null) note = error
+        fire()
+    }
+
+    fun markBluetooth(on: Boolean) {
+        if (bluetooth == on) return
+        bluetooth = on
         fire()
     }
 

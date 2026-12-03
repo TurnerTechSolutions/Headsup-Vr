@@ -14,6 +14,23 @@ object Prefs {
     fun manualHost(c: Context): String? = sp(c).getString("host", null)?.takeIf { it.isNotBlank() }
     fun setManualHost(c: Context, host: String?) = sp(c).edit().putString("host", host).apply()
 
+    // --- Connection ------------------------------------------------------------------------
+
+    const val TRANSPORT_AUTO = "auto"           // Wi-Fi first, Bluetooth if the headset isn't on Wi-Fi
+    const val TRANSPORT_WIFI = "wifi"
+    const val TRANSPORT_BLUETOOTH = "bluetooth"
+
+    fun transport(c: Context): String = sp(c).getString("transport", TRANSPORT_AUTO) ?: TRANSPORT_AUTO
+    fun setTransport(c: Context, t: String) = sp(c).edit().putString("transport", t).apply()
+
+    /** MAC address of the paired headset to use over Bluetooth, or null to pick one automatically. */
+    fun btDevice(c: Context): String? = sp(c).getString("btDevice", null)
+    fun setBtDevice(c: Context, address: String?) = sp(c).edit().putString("btDevice", address).apply()
+
+    /** The last headset that answered over Bluetooth; tried first in automatic mode. */
+    fun btLast(c: Context): String? = sp(c).getString("btLast", null)
+    fun setBtLast(c: Context, address: String?) = sp(c).edit().putString("btLast", address).apply()
+
     fun enabled(c: Context): Boolean = sp(c).getBoolean("enabled", true)
     fun setEnabled(c: Context, on: Boolean) = sp(c).edit().putBoolean("enabled", on).apply()
 

@@ -114,11 +114,11 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         ReceiverService.start(this)
-        if (Build.VERSION.SDK_INT >= 33 &&
-            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) {
-            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
-        }
+        val wanted = buildList {
+            if (Build.VERSION.SDK_INT >= 33) add(Manifest.permission.POST_NOTIFICATIONS)
+            if (Build.VERSION.SDK_INT >= 31) add(Manifest.permission.BLUETOOTH_CONNECT) // Bluetooth fallback
+        }.filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+        if (wanted.isNotEmpty()) requestPermissions(wanted.toTypedArray(), 1)
         buildShell()
         handleOpenIntent(intent)
     }
@@ -240,7 +240,8 @@ class MainActivity : Activity() {
         }
         pill.text = text
         pill.setTextColor(color)
-        val where = if (ips.isEmpty()) "No Wi-Fi" else "Headset ${ips.first()}"
+        val where = (if (ips.isEmpty()) "No Wi-Fi" else "Headset ${ips.first()}") +
+            (if (Status.bluetooth) "  ·  Bluetooth on" else "")
         subStatus.text = if (phones.isEmpty()) where else "${phones.joinToString(", ")}  ·  $where"
         val note = Status.note
         noteView.text = note ?: ""
@@ -667,7 +668,67 @@ class MainActivity : Activity() {
             addView(infoRow("Receiver", if (Status.listening) "Running" else "Starting…"))
             addView(body("If the phone can't find the headset automatically, type the headset address into the phone's \"Quest IP address\" field."))
         })
+
+        col.addView(buildBluetoothSection())
         return col
+    }
+
+    private fun hasBtConnect(): Boolean = Build.VERSION.SDK_INT < 31 ||
+        checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
+
+    @SuppressLint("MissingPermission") // name is only read after hasBtConnect()
+    private fun buildBluetoothSection(): View = section("Bluetooth").apply {
+        addView(body("Use this when the phone and headset aren't on the same Wi-Fi. Pair the phone with the headset " +
+            "once in Bluetooth settings; the pairing code above still encrypts everything."))
+        val adapter = (getSystemService(BLUETOOTH_SERVICE) as? android.bluetooth.BluetoothManager)?.adapter
+        val state = when {
+            adapter == null -> "Not available on this headset"
+            !hasBtConnect() -> "Permission needed"
+            !adapter.isEnabled -> "Bluetooth is off"
+            Status.bluetooth -> "Ready for phones"
+            else -> "Starting…"
+        }
+        addView(infoRow("Bluetooth receiver", state))
+        if (adapter != null && hasBtConnect()) {
+            addView(infoRow("Headset name", adapter.name ?: "Unknown"))
+        }
+        when {
+            adapter == null -> {}
+            !hasBtConnect() -> addView(secondaryButton("Allow Bluetooth") {
+                requestPermissions(arrayOf(Manifest.permission.BLUETOOTH_CONNECT), 2)
+            })
+            else -> {
+                addView(secondaryButton("Make headset visible for pairing") { requestDiscoverable() })
+                addView(secondaryButton("Open Bluetooth settings") {
+                    try { startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
+                    catch (e: ActivityNotFoundException) { toast("No Bluetooth settings screen on this headset.") }
+                })
+            }
+        }
+    }
+
+    private fun requestDiscoverable() {
+        if (Build.VERSION.SDK_INT >= 31 &&
+            checkSelfPermission(Manifest.permission.BLUETOOTH_ADVERTISE) != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(arrayOf(Manifest.permission.BLUETOOTH_ADVERTISE), 3)
+            return
+        }
+        try {
+            startActivity(
+                Intent(android.bluetooth.BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE)
+                    .putExtra(android.bluetooth.BluetoothAdapter.EXTRA_DISCOVERABLE_DURATION, 120)
+            )
+        } catch (e: Exception) {
+            toast("Couldn't make the headset visible. Open Bluetooth settings on the headset instead.")
+        }
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        val granted = grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }
+        if (requestCode == 3 && granted) requestDiscoverable()
+        if (tab == Tab.PAIRING) renderTab()
     }
 
     private fun confirmNewCode() {

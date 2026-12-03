@@ -182,6 +182,24 @@ AGP 8.9, update it (Help → Check for Updates).
 
 The phone app has a new card layout with a setup checklist, and it follows your phone's light/dark setting.
 
+## Bluetooth (no shared Wi-Fi needed)
+
+When the phone and headset aren't on the same Wi-Fi (travel, hotel or guest networks that block devices from
+seeing each other), the phone can connect to the headset over Bluetooth. It uses the same encrypted messages as
+over Wi-Fi, keyed by the pairing code.
+
+1. **Headset:** open HeadsUp Vr and allow *Nearby devices / Bluetooth* when asked. On the **Pairing** tab, the
+   *Bluetooth* card should say *Ready for phones*. Tap **Make headset visible for pairing**.
+2. **Phone:** in Android's Bluetooth settings, pair with the headset (it shows up under its Bluetooth name,
+   which the Pairing tab lists). Accept the pairing prompt on both devices.
+3. **Phone app → Connection:** leave it on **Automatic** (tries Wi-Fi first, then Bluetooth), or pick
+   **Bluetooth only**. Tap **Allow Bluetooth** if asked. If the headset isn't picked up automatically, use
+   **Choose headset**.
+
+The status shows *Connected to … over Bluetooth*. In *Automatic*, a Bluetooth connection stays up until it drops;
+the next connection tries Wi-Fi first again. Bluetooth range is about 10 m and is a little slower, but notifications
+are small, so you won't notice.
+
 ## Pop-ups while you're in a game
 
 Horizon OS doesn't give sideloaded apps a supported way to draw on top of full-screen VR games.
@@ -248,6 +266,9 @@ To see logs: in Android Studio's **Logcat**, filter for `QuestLink`, `NotifListe
 * `quest/…/PhoneLink.kt`: headset → phone messages (reply, polish, new suggestions) and their answers.
 * `shared/…/Protocol.kt`: version 2 adds `suggest`, `reply`, `reply_result`, `polish`, `polished` and
   `suggest_req`, plus a `conv` thread inside `notif`.
+* Bluetooth: the Quest's `ReceiverService` also runs an RFCOMM server (`Protocol.BT_UUID`). The phone's
+  `QuestLink` connects to a bonded device with `createRfcommSocketToServiceRecord` and runs the same session code
+  over the Bluetooth socket's streams.
 * `shared/…/SecureChannel.kt`: `[length][12-byte nonce][AES-256-GCM ciphertext+tag]`. The key is
   `SHA-256("questnotify-v1:" + pairingCode)`. The code holds 80 random bits.
 
@@ -255,5 +276,4 @@ To see logs: in Android Studio's **Logcat**, filter for `QuestLink`, `NotifListe
 
 * **Answer / decline calls** from the headset, plus decline-with-a-text.
 * **Persist the feed** to disk, or group it by app.
-* **Bluetooth fallback** for when there's no shared Wi-Fi.
 * **Immersive overlay:** a Unity/OpenXR version can show notifications inside your own VR app.

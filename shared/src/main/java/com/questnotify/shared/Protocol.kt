@@ -33,6 +33,13 @@ object Protocol {
     const val PORT = 47820
     const val VERSION = 2
 
+    /**
+     * Bluetooth Classic (RFCOMM) service the Quest listens on when there's no shared Wi-Fi.
+     * Same frames and messages as over TCP; only the transport differs.
+     */
+    const val BT_UUID = "6f1c2a4e-3b7d-4c59-9e0a-5d8b7f21c3a6"
+    const val BT_SERVICE_NAME = "HeadsUp Vr"
+
     const val T_HELLO = "hello"
     const val T_WELCOME = "welcome"
     const val T_NOTIF = "notif"
