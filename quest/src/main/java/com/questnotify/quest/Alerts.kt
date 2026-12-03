@@ -29,7 +29,7 @@ object Alerts {
     fun serviceNotification(c: Context): Notification =
         Notification.Builder(c, CH_SERVICE)
             .setSmallIcon(R.drawable.ic_stat_notify)
-            .setContentTitle("Quest Notify is listening")
+            .setContentTitle("HeadsUp Vr is listening")
             .setContentText("Your phone's notifications will show up here.")
             .setContentIntent(openApp(c))
             .setOngoing(true)

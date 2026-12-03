@@ -80,7 +80,7 @@ class MainActivity : Activity() {
             setPadding(px(16), px(20), px(16), px(40))
         }
 
-        root.addView(label("Notify to Quest", 28f, fg, bold = true).apply { setPadding(px(4), 0, 0, px(14)) })
+        root.addView(label("HeadsUp Vr", 28f, fg, bold = true).apply { setPadding(px(4), 0, 0, px(14)) })
 
         // Status
         statusCard = LinearLayout(this).apply {
@@ -100,7 +100,7 @@ class MainActivity : Activity() {
 
         // Pairing
         root.addView(section("Pair with your Quest").apply {
-            addView(body("Open Quest Notify in the headset. The pairing code is on its Pairing tab."))
+            addView(body("Open HeadsUp Vr in the headset. The pairing code is on its Pairing tab."))
             codeInput = EditText(this@MainActivity).apply {
                 hint = "XXXX-XXXX-XXXX-XXXX"
                 inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS or
@@ -162,9 +162,9 @@ class MainActivity : Activity() {
         }, cardParams())
 
         root.addView(section("About").apply {
-            addView(body("Notify to Quest ${versionName()}. Notifications go only to your paired headset, over your Wi-Fi, encrypted."))
+            addView(body("HeadsUp Vr ${versionName()}. Notifications go only to your paired headset, over your Wi-Fi, encrypted."))
             addView(linkText("Privacy policy") { openUrl(AppConfig.PRIVACY_POLICY_URL) })
-            addView(linkText("Contact support") { email("Notify to Quest support", "") })
+            addView(linkText("Contact support") { email("HeadsUp Vr support", "") })
         }, cardParams())
 
         val scroll = ScrollView(this).apply {
@@ -302,7 +302,7 @@ class MainActivity : Activity() {
             Protocol.notif(
                 key = "test-$now",
                 pkg = packageName,
-                app = "Notify to Quest",
+                app = "HeadsUp Vr",
                 title = "Test notification",
                 text = "If you can read this in your headset, everything is working.",
                 time = now,
@@ -334,7 +334,7 @@ class MainActivity : Activity() {
         android.app.AlertDialog.Builder(this)
             .setTitle("Before you turn on notification access")
             .setMessage(
-                "Notify to Quest reads the notifications on this phone, including message text, sender names and " +
+                "HeadsUp Vr reads the notifications on this phone, including message text, sender names and " +
                     "app names, so it can show them in your Meta Quest headset and let you reply to texts.\n\n" +
                     "• Notifications are sent only to the headset you pair with, directly over your Wi-Fi and encrypted. " +
                     "There's no account and no server, and nothing is sent to the developer.\n\n" +

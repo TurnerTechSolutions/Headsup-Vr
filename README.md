@@ -59,9 +59,9 @@ outside service is the cloud AI for reply suggestions, which is off until you ad
 2. Allow notifications when asked. This enables the pop-up alerts.
 3. Leave the panel open the first time. It shows the **pairing code** and the headset's **IP address**.
 
-**On the phone** (open *Notify to Quest*)
+**On the phone** (open *HeadsUp Vr*)
 
-1. **Allow notification access**, then switch on *Notify to Quest* in the list.
+1. **Allow notification access**, then switch on *HeadsUp Vr* in the list.
    *If the switch is greyed out* (Android 13+ when installed from an APK file): App info → ⋮ → **Allow
    restricted settings**, then try again. Installing from Android Studio usually avoids this.
 2. **Allow background use.** Tap *App info* → *Battery* → **Unrestricted** (or *Battery settings* → *Don't optimize*).

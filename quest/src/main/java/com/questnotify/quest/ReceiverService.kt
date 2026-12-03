@@ -180,7 +180,7 @@ class ReceiverService : Service() {
         try {
             val nsd = getSystemService(Context.NSD_SERVICE) as NsdManager
             val info = NsdServiceInfo().apply {
-                serviceName = "Quest Notify ${Build.MODEL}"
+                serviceName = "HeadsUp Vr ${Build.MODEL}"
                 serviceType = Protocol.SERVICE_TYPE
                 setPort(port)
             }

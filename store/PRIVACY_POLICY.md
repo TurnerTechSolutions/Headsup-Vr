@@ -1,8 +1,8 @@
-# Privacy Policy: Notify to Quest
+# Privacy Policy: HeadsUp Vr
 
 *Last updated: [DATE]*
 
-This policy covers the **Notify to Quest** Android app ("the app") and its companion headset app, published by
+This policy covers the **HeadsUp Vr** Android app ("the app") and its companion headset app, published by
 **[YOUR NAME / BUSINESS NAME]** ("we"). Contact: **[SUPPORT EMAIL]**.
 
 ## The short version

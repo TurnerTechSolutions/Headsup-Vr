@@ -1,4 +1,4 @@
-# Google Play submission kit: phone app (Notify to Quest)
+# Google Play submission kit: phone app (HeadsUp Vr)
 
 Everything below is a draft. Read it, fix the [BRACKETS], and make sure it matches what you ship.
 
@@ -8,7 +8,7 @@ Everything below is a draft. Read it, fix the [BRACKETS], and make sure it match
 
 - [ ] **App ID:** `phone/build.gradle.kts` → `applicationId`. It can't change after the first upload. Consider your
       own, e.g. `com.yourname.vrnotify`. (Changing it later means a brand-new listing.)
-- [ ] **Name:** "Notify to Quest" uses Meta's *Quest* trademark. Play can remove apps whose name suggests an official
+- [ ] **Name:** "HeadsUp Vr" uses Meta's *Quest* trademark. Play can remove apps whose name suggests an official
       connection (Impersonation / IP policy). Safer: an original name, and "works with Meta Quest headsets" in the
       description. The name appears in `phone/src/main/AndroidManifest.xml` (`android:label`) and `MainActivity.kt`.
 - [ ] `phone/src/main/java/.../AppConfig.kt`: set `SUPPORT_EMAIL` and `PRIVACY_POLICY_URL`.

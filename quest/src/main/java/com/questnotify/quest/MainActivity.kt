@@ -179,7 +179,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
         }
         val titles = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        titles.addView(label("Quest Notify", 24f, pal.fg, bold = true))
+        titles.addView(label("HeadsUp Vr", 24f, pal.fg, bold = true))
         subStatus = label("", 13f, pal.muted)
         titles.addView(subStatus)
         header.addView(titles, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
@@ -649,7 +649,7 @@ class MainActivity : Activity() {
     private fun buildPairingTab(): View {
         val col = column()
         col.addView(section("Pairing code").apply {
-            addView(body("Type this into the Notify to Quest app on your phone."))
+            addView(body("Type this into the HeadsUp Vr app on your phone."))
             addView(label(Pairing.pretty(QuestPrefs.code(this@MainActivity)), 34f, accent, bold = true).apply {
                 typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
                 setTextIsSelectable(true)
